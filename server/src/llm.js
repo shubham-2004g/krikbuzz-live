@@ -1,6 +1,6 @@
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
-export async function askLLM(system, text) {
+export async function askLLM(system, text, timeout = 6000) {
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
     {
@@ -10,7 +10,7 @@ export async function askLLM(system, text) {
         systemInstruction: { parts: [{ text: system }] },
         contents: [{ role: 'user', parts: [{ text }] }],
       }),
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(timeout),
     }
   );
   if (!res.ok) throw new Error(`LLM request failed with ${res.status}`);

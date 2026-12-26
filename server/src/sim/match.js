@@ -1,3 +1,4 @@
+import { commentaryFor } from '../commentary.js';
 import { Ball } from '../models/Ball.js';
 import { nextBall, TEAMS } from './engine.js';
 
@@ -37,6 +38,7 @@ async function loadBalls() {
 async function createBall() {
   const prev = balls.at(-1);
   const data = { ...nextBall(prev), matchId: MATCH_ID, seq: (prev?.seq ?? 0) + 1 };
+  data.commentary = commentaryFor(data);
 
   try {
     await Ball.create(data);
@@ -79,4 +81,9 @@ export function overRuns(matchNo, innings, over) {
   return balls
     .filter((b) => b.matchNo === matchNo && b.innings === innings && b.over === over)
     .reduce((sum, b) => sum + b.runs, 0);
+}
+
+export function currentMatchBalls() {
+  const matchNo = balls.at(-1)?.matchNo;
+  return balls.filter((b) => b.matchNo === matchNo);
 }

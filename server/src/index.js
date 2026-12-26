@@ -1,5 +1,7 @@
 import express from 'express';
 import { connectDB } from './db.js';
+import { loadCommentary, warmCommentary } from './commentary.js';
+import askRoutes from './routes/ask.js';
 import authRoutes from './routes/auth.js';
 import chatRoutes from './routes/chat.js';
 import matchRoutes from './routes/matches.js';
@@ -22,9 +24,11 @@ app.use('/api/auth', authRoutes);
 app.use('/api/matches', matchRoutes);
 app.use('/api/matches', predictionRoutes);
 app.use('/api/matches', chatRoutes);
+app.use('/api/matches', askRoutes);
 
 await connectDB();
 await seedAdmin();
+await loadCommentary();
 startScoring();
 await startSimulator();
 
@@ -33,3 +37,4 @@ const server = app.listen(PORT, () => {
 });
 
 attachWebSocket(server);
+warmCommentary().catch((err) => console.error('Commentary failed:', err.message));
