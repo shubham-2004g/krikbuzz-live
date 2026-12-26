@@ -70,3 +70,13 @@ export async function startSimulator() {
     simulateBall().catch((err) => console.error('Ball failed:', err.message));
   }, 2500);
 }
+
+export function lastBall() {
+  return balls.at(-1);
+}
+
+export function overRuns(matchNo, innings, over) {
+  return balls
+    .filter((b) => b.matchNo === matchNo && b.innings === innings && b.over === over)
+    .reduce((sum, b) => sum + b.runs, 0);
+}
