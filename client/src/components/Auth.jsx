@@ -3,6 +3,7 @@ import { api } from '../api.js';
 
 export default function Auth({ onLogin }) {
   const [signup, setSignup] = useState(false);
+  const [show, setShow] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -27,16 +28,22 @@ export default function Auth({ onLogin }) {
         <label>Name<input name="name" required autoComplete="name" /></label>
       )}
       <label>Email<input name="email" type="email" required autoComplete="email" /></label>
-      <label>
-        Password
-        <input
-          name="password"
-          type="password"
-          required
-          minLength={6}
-          autoComplete={signup ? 'new-password' : 'current-password'}
-        />
-      </label>
+      <div>
+        <label htmlFor="password">Password</label>
+        <div className="row">
+          <input
+            id="password"
+            name="password"
+            type={show ? 'text' : 'password'}
+            required
+            minLength={6}
+            autoComplete={signup ? 'new-password' : 'current-password'}
+          />
+          <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>
+            {show ? 'Hide' : 'Show'}
+          </button>
+        </div>
+      </div>
       <button disabled={busy}>{busy ? 'Please wait…' : signup ? 'Sign up' : 'Log in'}</button>
       <p role="alert" className="error">{error}</p>
       <button type="button" className="link" onClick={() => setSignup(!signup)}>
