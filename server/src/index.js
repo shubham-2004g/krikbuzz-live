@@ -1,6 +1,10 @@
 import express from 'express';
 import { connectDB } from './db.js';
 import authRoutes from './routes/auth.js';
+import matchRoutes from './routes/matches.js';
+import { seedAdmin } from './seedAdmin.js';
+import { startSimulator } from './sim/match.js';
+import { attachWebSocket } from './ws.js';
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -12,9 +16,14 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/matches', matchRoutes);
 
 await connectDB();
+await seedAdmin();
+await startSimulator();
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+attachWebSocket(server);
