@@ -66,3 +66,33 @@ npm run test:contract    # needs a running server; creates test data
 - 10 points for the right range, 3 for the range next to it.
 - Chat: 5 messages per 10 seconds, 200 characters each.
 - The admin account is created from the environment variables at startup.
+
+## Environment
+Copy `server/.env.example` to `server/.env` and fill in the values.
+
+## Test logins (live site)
+| Role | Email | Password |
+|---|---|---|
+| Fan | fan1@example.com | Test@12345 |
+| Admin | admin@example.com | Krik@Admin2026 |
+
+## Feature status
+| Feature | Status |
+|---|---|
+| M1 Auth and roles | Done |
+| M2 Ball storage and scoreboard | Done |
+| M3 WebSocket fan-out and replay | Done |
+| M4 Predictions and leaderboard | Done |
+| M5 Chat, rate limit, moderation | Done |
+| M6 AI commentary and Ask | Done |
+| M7 Responsive UI and states | Done |
+| G1 Redis multi-instance | Not done |
+| G2 AI innings summary | Not done |
+| Bonus (push, PWA, voice) | Not done |
+
+A 50-client check against the live link (`server/test/load.js`, run from one machine) showed a 22 ms spread between first and last client.
+
+## AI usage log
+- Claude (AI assistant) wrote the application code, tests and documentation, and guided setup and debugging.
+- I created the project files, set up MongoDB Atlas, GitHub, Render and UptimeRobot, ran the tests and checked the features.
+- Inside the app, Gemini writes commentary, classifies questions and moderates chat.

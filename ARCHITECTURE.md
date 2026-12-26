@@ -35,3 +35,18 @@ Fixes: run several WebSocket servers behind a load balancer with Redis pub/sub, 
 - Runs as a single instance.
 - Free hosting sleeps when idle.
 - The free LLM quota is small, so commentary is cached and reused.
+
+## Data model
+| Collection | Main fields | Unique index |
+|---|---|---|
+| users | name, email, passwordHash, role | email |
+| balls | matchId, seq, matchNo, innings, over, ball, runs, wicket, score | matchId + seq |
+| predictions | userId, matchNo, innings, over, bucket, points | one per user per over |
+| chatmessages | matchId, userId, name, text, createdAt | none |
+| commentaries | key, line | key |
+
+## Trade-offs
+- **Balls cached in memory:** fast, gap-free replay, but only one instance can run.
+- **Raw WebSocket, not Socket.IO:** matches the required JSON contract; reconnect is handled by the client.
+- **Moderation fails open:** chat keeps working if the model is down, with only the blocklist.
+- **Cached commentary:** saves LLM quota, but lines repeat.
