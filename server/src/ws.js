@@ -1,8 +1,20 @@
 import { WebSocketServer, WebSocket } from 'ws';
 import { MATCH_ID, ballsAfter, onBall } from './sim/match.js';
 
+let wss;
+
+export function broadcast(message) {
+  if (!wss) return;
+  const text = JSON.stringify(message);
+  for (const socket of wss.clients) {
+    if (socket.readyState !== WebSocket.OPEN) continue;
+    if (socket.bufferedAmount > 1_000_000) socket.terminate();
+    else socket.send(text);
+  }
+}
+
 export function attachWebSocket(server) {
-  const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1024 });
+  wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1024 });
 
   wss.on('connection', (socket, req) => {
     socket.on('error', () => {});
@@ -20,14 +32,7 @@ export function attachWebSocket(server) {
     }
   });
 
-  onBall((ball) => {
-    const text = JSON.stringify(ball);
-    for (const socket of wss.clients) {
-      if (socket.readyState !== WebSocket.OPEN) continue;
-      if (socket.bufferedAmount > 1_000_000) socket.terminate();
-      else socket.send(text);
-    }
-  });
+  onBall(broadcast);
 
   setInterval(() => {
     for (const socket of wss.clients) {

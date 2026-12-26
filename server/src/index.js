@@ -1,6 +1,7 @@
 import express from 'express';
 import { connectDB } from './db.js';
 import authRoutes from './routes/auth.js';
+import chatRoutes from './routes/chat.js';
 import matchRoutes from './routes/matches.js';
 import predictionRoutes from './routes/predictions.js';
 import { startScoring } from './predictions.js';
@@ -20,6 +21,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/matches', matchRoutes);
 app.use('/api/matches', predictionRoutes);
+app.use('/api/matches', chatRoutes);
 
 await connectDB();
 await seedAdmin();
