@@ -74,8 +74,8 @@ Copy `server/.env.example` to `server/.env` and fill in the values.
 | Role | Email | Password |
 |---|---|---|
 | Fan | fan1@example.com | Test@12345 |
-| Admin | admin@example.com | Krik@Admin2026 |
-
+| Admin | admin@example.com | Shubham@22 |
+6
 ## Feature status
 | Feature | Status |
 |---|---|
